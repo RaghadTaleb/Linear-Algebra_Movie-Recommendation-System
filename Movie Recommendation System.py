@@ -1,14 +1,15 @@
 import numpy as np
-
-t = np.array([5, 3, 1, 3])  
-users = {
-    "U2": np.array([5, 4, 1, 2]),
-    "U3": np.array([5, 2, 1, 4]),
-    "U4": np.array([1, 2, 5, 4]),
-    "U5": np.array([2, 1, 4, 5]),
-    "U6": np.array([4, 4, 2, 2]),
-    "U7": np.array([1, 5, 4, 1])
-}
+ 
+users = np.array([
+    [5, 3, 1, 3, np.nan],  # U1
+    [5, 4, 1, 2, 4],       # U2
+    [5, 2, 1, 4, 2],       # U3
+    [1, 2, 5, 4, 3],       # U4
+    [2, 1, 4, 5, 2],       # U5
+    [4, 4, 2, 2, 5],       # U6
+    [1, 5, 4, 1, 2],       # U7
+    [1, 2, 5, 4, 3],       # U8
+])
 def cosine(u, v):
     return (u @ v) / (np.linalg.norm(u) * np.linalg.norm(v))
   
