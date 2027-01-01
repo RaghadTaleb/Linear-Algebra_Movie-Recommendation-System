@@ -23,9 +23,6 @@ for i in range(1, 7):
 # ترتيب النتائج من الأعلى تشابهاً إلى الأقل
 scores.sort(reverse=True)
 print("Sorted:", scores)
-الجزء الثالث كود اية 
-
-import numpy as np
 
 # 1. إنشاء مصفوفة التقييمات
 R = np.array([
@@ -75,3 +72,27 @@ for name, value in [
     print(f"\n{name}:")
     print(value)
 
+# تقييمات الأفلام M1 - M4
+t  = np.array([5, 3, 1, 3])   # U1
+U2 = np.array([5, 4, 1, 2])
+U3 = np.array([5, 2, 1, 4])
+# (a) المصفوفة A: أعمدتها U2 و U3
+A = np.column_stack((U2, U3))
+AtA = A.T @ A
+Att = A.T @ t
+print("A =\n", A)
+print("AtA =\n", AtA)
+print("Att =", Att)
+# (b) حل النظام باستخدام المعكوس
+det = np.linalg.det(AtA)
+inv = np.linalg.inv(AtA)
+w = inv @ Att
+print("det =", round(det, 4))
+print("inverse =\n", inv)
+print("w =", w)
+# (c) التنبؤ بتقييم U1 للفيلم M5
+m5 = np.array([4, 2])         # تقييم U2 و U3 لـ M5
+r_hat = w @ m5
+print("r_hat =", round(r_hat, 4))
+# (d) المقارنة مع المتوسط البسيط
+print("average =", m5.mean())
