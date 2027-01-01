@@ -23,6 +23,25 @@ for i in range(1, 7):
 # ترتيب النتائج من الأعلى تشابهاً إلى الأقل
 scores.sort(reverse=True)
 print("Sorted:", scores)
+# تقييمات المستخدمين للأفلام الخمسة
+users = {
+    "U2": np.array([5, 4, 1, 2, 4]),
+    "U3": np.array([5, 2, 1, 4, 2]),
+    "U4": np.array([1, 2, 5, 4, 3]),
+    "U5": np.array([2, 1, 4, 5, 2]),
+    "U6": np.array([4, 4, 2, 2, 5]),
+    "U7": np.array([1, 5, 4, 1, 2]),
+}
+U8 = np.array([1, 2, 5, 4, 3])
+
+# نحسب تشابه U8 مع كل مستخدم
+for name, u in users.items():
+    cos = (U8 @ u) / (np.linalg.norm(U8) * np.linalg.norm(u))
+    print(name, round(cos, 4))
+
+# التشابه مع U4 يساوي 1، فنفحص رتبة المصفوفة
+rank = np.linalg.matrix_rank(np.vstack([users["U4"], U8]))
+print("rank =", rank)   # الرتبة 1 تعني أن الصفين تابعان خطياً
 
 # 1. إنشاء مصفوفة التقييمات
 R = np.array([
@@ -72,27 +91,4 @@ for name, value in [
     print(f"\n{name}:")
     print(value)
 
-# تقييمات الأفلام M1 - M4
-t  = np.array([5, 3, 1, 3])   # U1
-U2 = np.array([5, 4, 1, 2])
-U3 = np.array([5, 2, 1, 4])
-# (a) المصفوفة A: أعمدتها U2 و U3
-A = np.column_stack((U2, U3))
-AtA = A.T @ A
-Att = A.T @ t
-print("A =\n", A)
-print("AtA =\n", AtA)
-print("Att =", Att)
-# (b) حل النظام باستخدام المعكوس
-det = np.linalg.det(AtA)
-inv = np.linalg.inv(AtA)
-w = inv @ Att
-print("det =", round(det, 4))
-print("inverse =\n", inv)
-print("w =", w)
-# (c) التنبؤ بتقييم U1 للفيلم M5
-m5 = np.array([4, 2])         # تقييم U2 و U3 لـ M5
-r_hat = w @ m5
-print("r_hat =", round(r_hat, 4))
-# (d) المقارنة مع المتوسط البسيط
-print("average =", m5.mean())
+
